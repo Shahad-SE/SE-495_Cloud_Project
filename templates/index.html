@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Notes App</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; }
+    input[type=text] { width: 70%; padding: .4rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: .4rem; border-bottom: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>Notes App</h1>
+  <p>Database host: <strong>{{ db_host }}</strong></p>
+  <form method="post" action="/add">
+    <input type="text" name="content" placeholder="Write a note" required>
+    <button type="submit">Add</button>
+  </form>
+  <table>
+    <tr><th>ID</th><th>Note</th><th>Created</th></tr>
+    {% for n in notes %}
+    <tr><td>{{ n.id }}</td><td>{{ n.content }}</td><td>{{ n.created_at }}</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
